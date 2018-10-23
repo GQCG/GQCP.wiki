@@ -1,7 +1,15 @@
-A lot of the code examples can be found as unit tests with reference data in the `tests` folder. However, for some of the most common use cases, we will provide documentation on this wiki page.
+A lot of the code examples can be found as unit tests with reference data in the `tests` folder. The following use cases are covered in this wiki page:
+
+* [Calculating molecular integrals](#molecular_integrals)
+* [Performing RHF calculations](#rhf)
+* [Calculating the RMP2 energy correction](#rmp2)
+* [Doing a DOCI calculation and calculating the 1- and 2-RDMs](#doci)
+* [Doing an OO-DOCI calculation](#oo_doci)
+* [Doing an AP1roG calculation](#ap1rog)
 
 
-# Calculating molecular integrals
+
+# [](#molecular_integrals) Calculating molecular integrals
 
 Based on an input .xyz-file, calculating the molecular Hamiltonian integrals in a given basis set is relatively straightforward:
 ```cpp
@@ -25,7 +33,9 @@ auto ham_par = GQCP::readFCIDUMPFile("../tests/data/lih_631g_caitlin.FCIDUMP")
 ```
 
 
-# Performing RHF calculations
+
+
+# [](#rhf) Performing RHF calculations
 ```cpp
 #include "RHF/DIISRHFSCFSolver.hpp"
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
@@ -46,7 +56,9 @@ double total_energy = rhf.get_electronic_energy() + methane.calculateInternuclea
 ```
 
 
-# Calculating the RMP2 energy correction
+
+
+# [](#rmp2) Calculating the RMP2 energy correction
 ```cpp
 #include "RHF/DIISRHFSCFSolver.hpp"
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
@@ -77,7 +89,9 @@ double energy_correction = GQCP::calculateRMP2EnergyCorrection(mol_ham_par, meth
 ```
 
 
-# Doing a DOCI calculation and calculating the 1- and 2-RDMs
+
+
+# [](#doci) Doing a DOCI calculation and calculating the 1- and 2-RDMs
 ```cpp
 #include "RDM/RDMCalculator.hpp"
 
@@ -119,7 +133,10 @@ auto one_rdm = one_rdms.one_rdm;  // the spin-summed 1-RDM
 auto two_rdm = two_rdms.two_rdm;  // the spin-summed 2-RDM
 ```
 
-# Doing an OO-DOCI calculation
+
+
+
+# [](#oo_doci) Doing an OO-DOCI calculation
 ```cpp
 #include "DOCINewtonOrbitalOptimizer.hpp"
 
@@ -152,7 +169,10 @@ orbital_optimizer.solve(solver_options);
 double OO_DOCI_electronic_energy = orbital_optimizer.get_eigenpair().get_eigenvalue();
 ```
 
-# Doing an AP1roG calculation
+
+
+
+# [](#ap1rog) Doing an AP1roG calculation
 ```cpp
 #include "AP1roG/AP1roGPSESolver.hpp"
 
