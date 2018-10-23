@@ -6,7 +6,8 @@ A lot of the code examples can be found as unit tests with reference data in the
 Based on an input .xyz-file, calculating the molecular Hamiltonian integrals in a given basis set is relatively straightforward:
 ```cpp
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
-    
+
+
 // Set up an AO basis
 GQCP::Molecule water ("../tests/data/h2o.xyz");
 auto ao_basis = std::make_shared<GQCP::AOBasis>(water, "STO-3G");
@@ -20,6 +21,7 @@ auto mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);  // 
 ```cpp
 #include "RHF/DIISRHFSCFSolver.hpp"
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
+
 
 // Set up an AO basis and calculate the molecular Hamiltonian integrals
 GQCP::Molecule methane ("../tests/data/ch4_crawdad.xyz");
