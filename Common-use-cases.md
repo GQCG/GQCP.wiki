@@ -153,4 +153,29 @@ double OO_DOCI_electronic_energy = orbital_optimizer.get_eigenpair().get_eigenva
 ```
 
 # Doing an AP1roG calculation
+```cpp
+#include "AP1roG/AP1roGPSESolver.hpp"
 
+#include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
+#include "RHF/PlainRHFSCFSolver.hpp"
+
+
+
+// Prepare molecular integrals in the RHF basis
+GQCP::Molecule h2 ("../tests/data/h2_olsens.xyz");
+auto ao_basis = std::make_shared<GQCP::AOBasis>(h2, "6-31G**");
+auto ao_mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);
+
+GQCP::PlainRHFSCFSolver plain_scf_solver (ao_mol_ham_par, h2);
+plain_scf_solver.solve();
+auto rhf = plain_scf_solver.get_solution();
+
+auto mol_ham_par = GQCP::HamiltonianParameters(ao_mol_ham_par, rhf.get_C());
+
+
+// Solve the AP1roG pSE equations
+GQCP::AP1roGPSESolver ap1rog_pse_solver (h2, mol_ham_par);
+ap1rog_pse_solver.solve();
+
+double electronic_energy = ap1rog_pse_solver.get_solution().get_electronic_energy();
+```
