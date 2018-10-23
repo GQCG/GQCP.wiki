@@ -12,13 +12,27 @@ GQCP::Molecule water ("../tests/data/h2o.xyz");
 auto ao_basis = std::make_shared<GQCP::AOBasis>(water, "STO-3G");
 
 // Calculate molecular Hamiltonian integrals
-auto mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);
+auto mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);  // in AO basis
 ```
 
 
 # Performing RHF calculations
 ```cpp
+#include "RHF/DIISRHFSCFSolver.hpp"
+#include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
 
+// Set up an AO basis and calculate the molecular Hamiltonian integrals
+GQCP::Molecule methane ("../tests/data/ch4_crawdad.xyz");
+auto ao_basis = std::make_shared<GQCP::AOBasis>(methane, "STO-3G");
+auto mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);  // in AO basis
+
+// Create a DIIS SCF solver for RHF and solve the SCF equations
+GQCP::DIISRHFSCFSolver diis_scf_solver (mol_ham_par, methane);
+diis_scf_solver.solve();
+
+auto rhf = diis_scf_solver.get_solution();  // holds the solution information
+
+double total_energy = rhf.get_electronic_energy() + methane.calculateInternuclearRepulsionEnergy();
 ```
 
 
