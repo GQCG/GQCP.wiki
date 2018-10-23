@@ -13,6 +13,3 @@ The Ghent Quantum Chemistry Package is a C++ library for performing electronic s
 - DOCI and FCI 1- and 2-RDMs (spin-summed and spin-resolved)
 - OO-DOCI through a Newton-based orbital optimization algorithm
 - AP1roG and Jacobi-rotation-based orbital optimization
-
-
-# Integrals
