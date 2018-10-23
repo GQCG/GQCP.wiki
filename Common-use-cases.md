@@ -77,11 +77,52 @@ double energy_correction = GQCP::calculateRMP2EnergyCorrection(mol_ham_par, meth
 ```
 
 
-# Doing a DOCI calculation and calculate the 1- and 2-RDMs
+# Doing a DOCI calculation and calculating the 1- and 2-RDMs
+```cpp
+#include "RDM/RDMCalculator.hpp"
 
+#include "CISolver/CISolver.hpp"
+#include "HamiltonianBuilder/DOCI.hpp"
+#include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
+
+
+// Read in molecular integrals from an FCIDUMP-file
+auto ham_par = GQCP::readFCIDUMPFile("../tests/data/lih_631g_caitlin.FCIDUMP");  // in an orthonormal basis
+
+
+// Set up a Fock space (for DOCI, alpha and beta is equal so we use a reduced Fock space)
+size_t N = 4;  // 4 electrons
+size_t K = ham_par.get_K();  // 16 orbitals
+GQCP::FockSpace fock_space (K, N/2);  // dim = 120
+
+
+// Create a DOCI instance, which is able to return matrix representations of the Hamiltonian in a given Fock space
+GQCP::DOCI doci (fock_space);
+
+
+// Solve the DOCI eigenvalue problem using a Davidson algorithm
+GQCP::CISolver ci_solver (doci, ham_par);
+numopt::eigenproblem::DavidsonSolverOptions solver_options (fock_space.HartreeFockExpansion());  // use HF as an initial guess for the Davidson algorithm
+ci_solver.solve(solver_options);
+
+Eigen::VectorXd ground_state_coefficients = ci_solver.get_eigenpair().get_eigenvector();
+
+
+// Set up an instance that can calculate the DOCI 1- and 2-RDMs
+GQCP::RDMCalculator rdm_calculator (fock_space);
+
+GQCP::OneRDMs one_rdms = doci_rdm.calculate1RDMs(ground_state_coefficients);
+GQCP::TwoRDMs two_rdms = doci_rdm.calculate2RDMs(ground_state_coefficients);
+
+
+auto one_rdm = one_rdms.one_rdm;  // the spin-summed 1-RDM
+auto two_rdm = two_rdms.two_rdm;  // the spin-summed 2-RDM
+```
 
 # Doing an OO-DOCI calculation
+```cpp
+```
 
-# Doing an OO-AP1roG
+# Doing an OO-AP1roG calculation
 
 # Doing an OO-AP1roG calculation
