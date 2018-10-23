@@ -1,6 +1,6 @@
 A lot of the code examples can be found as unit tests with reference data in the `tests` folder. The following use cases are covered in this wiki page:
 
-* [Calculating molecular integrals](#molecular_integrals)
+* [Calculating molecular integrals](#calculating-molecular-integrals)
 * [Performing RHF calculations](#rhf)
 * [Calculating the RMP2 energy correction](#rmp2)
 * [Doing a DOCI calculation and calculating the 1- and 2-RDMs](#doci)
