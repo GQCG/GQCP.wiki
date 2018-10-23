@@ -17,6 +17,9 @@ auto mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);
 
 
 # Performing RHF calculations
+```cpp
+
+```
 
 
 # Calculating the RMP2 energy correction
