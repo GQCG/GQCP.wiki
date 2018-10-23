@@ -1,6 +1,8 @@
 Welcome to the gqcp wiki! This page is still under construction.
 
-
+# Wiki overview
+* [Home](https://github.com/GQCG/gqcp/wiki/Home)
+* [Common use cases](https://github.com/GQCG/gqcp/wiki/Common-use-cases)
 
 
 # Features
