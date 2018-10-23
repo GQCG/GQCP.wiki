@@ -16,6 +16,14 @@ auto ao_basis = std::make_shared<GQCP::AOBasis>(water, "STO-3G");
 auto mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);  // in AO basis
 ```
 
+# Reading in integrals from FCIDUMP files
+```cpp
+#include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
+
+
+auto ham_par = GQCP::readFCIDUMPFile("../tests/data/lih_631g_caitlin.FCIDUMP")
+```
+
 
 # Performing RHF calculations
 ```cpp
@@ -43,6 +51,8 @@ double total_energy = rhf.get_electronic_energy() + methane.calculateInternuclea
 #include "RHF/DIISRHFSCFSolver.hpp"
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
 
+#include "RMP2.hpp"
+
 
 
 // Do an RHF calculation first
@@ -68,6 +78,7 @@ double energy_correction = GQCP::calculateRMP2EnergyCorrection(mol_ham_par, meth
 
 
 # Doing a DOCI calculation and calculate the 1- and 2-RDMs
+
 
 # Doing an OO-DOCI calculation
 
