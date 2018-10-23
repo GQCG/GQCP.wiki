@@ -1,12 +1,6 @@
-Welcome to the gqcp wiki! This page is still under construction.
+This page is still under construction.
 
-# Wiki overview
-* [Home](https://github.com/GQCG/gqcp/wiki/Home)
-* [Common use cases](https://github.com/GQCG/gqcp/wiki/Common-use-cases)
-
-
-# Features
-The Ghent Quantum Chemistry Package is a C++ library for performing electronic structure calculations. Currently, the following features are implemented:
+Welcome to the gqcp wiki! The Ghent Quantum Chemistry Package is a C++ library for performing electronic structure calculations. Currently, the following features are implemented:
 
 - Molecular integrals through [libint2](https://github.com/evaleev/libint)
 - RHF through plain and DIIS SCF solvers
