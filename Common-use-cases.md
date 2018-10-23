@@ -121,8 +121,36 @@ auto two_rdm = two_rdms.two_rdm;  // the spin-summed 2-RDM
 
 # Doing an OO-DOCI calculation
 ```cpp
+#include "DOCINewtonOrbitalOptimizer.hpp"
+
+#include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
+#include "RHF/PlainRHFSCFSolver.hpp"
+#include "CISolver/CISolver.hpp"
+
+
+// Prepare molecular Hamiltonian parameters in the RHF basis
+GQCP::Molecule h2 ("../tests/data/h2_cristina.xyz");
+auto ao_basis = std::make_shared<GQCP::AOBasis>(h2, "6-31G");
+auto K = ao_basis->get_number_of_basis_functions();
+auto ao_mol_ham_par = GQCP::constructMolecularHamiltonianParameters(ao_basis);
+
+GQCP::PlainRHFSCFSolver plain_scf_solver (ao_mol_ham_par, h2);
+plain_scf_solver.solve();
+auto rhf = plain_scf_solver.get_solution();
+
+auto mol_ham_par = GQCP::HamiltonianParameters(ao_mol_ham_par, rhf.get_C());
+
+
+// Do the DOCI orbital optimization using specified solver options
+GQCP::FockSpace fock_space (K, h2.get_N()/2);  // dim = 120, provide the number of electron pairs
+GQCP::DOCI doci (fock_space);
+
+GQCP::DOCINewtonOrbitalOptimizer orbital_optimizer (doci, mol_ham_par);
+numopt::eigenproblem::DenseSolverOptions solver_options;
+orbital_optimizer.solve(solver_options);
+
+double OO_DOCI_electronic_energy = orbital_optimizer.get_eigenpair().get_eigenvalue();
 ```
 
-# Doing an OO-AP1roG calculation
+# Doing an AP1roG calculation
 
-# Doing an OO-AP1roG calculation
