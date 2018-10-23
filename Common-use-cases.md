@@ -1,15 +1,15 @@
 A lot of the code examples can be found as unit tests with reference data in the `tests` folder. The following use cases are covered in this wiki page:
 
 * [Calculating molecular integrals](#calculating-molecular-integrals)
-* [Performing RHF calculations](#rhf)
-* [Calculating the RMP2 energy correction](#rmp2)
-* [Doing a DOCI calculation and calculating the 1- and 2-RDMs](#doci)
-* [Doing an OO-DOCI calculation](#oo_doci)
-* [Doing an AP1roG calculation](#ap1rog)
+* [Performing RHF calculations](#performing-rhf-calculations)
+* [Calculating the RMP2 energy correction](#calculating-the-rmp2-energy-correction)
+* [Doing a DOCI calculation and calculating the 1- and 2-RDMs](#doing-a-doci-calculation-and-calculating-the-1--and-2-rdms)
+* [Doing an OO-DOCI calculation](#doing-an-oo-doci-calculation)
+* [Doing an AP1roG calculation](#doing-an-ap1rog-calculation)
 
 
 
-# [](#molecular_integrals) Calculating molecular integrals
+# Calculating molecular integrals
 
 Based on an input .xyz-file, calculating the molecular Hamiltonian integrals in a given basis set is relatively straightforward:
 ```cpp
@@ -35,7 +35,7 @@ auto ham_par = GQCP::readFCIDUMPFile("../tests/data/lih_631g_caitlin.FCIDUMP")
 
 
 
-# [](#rhf) Performing RHF calculations
+# Performing RHF calculations
 ```cpp
 #include "RHF/DIISRHFSCFSolver.hpp"
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
@@ -58,7 +58,7 @@ double total_energy = rhf.get_electronic_energy() + methane.calculateInternuclea
 
 
 
-# [](#rmp2) Calculating the RMP2 energy correction
+# Calculating the RMP2 energy correction
 ```cpp
 #include "RHF/DIISRHFSCFSolver.hpp"
 #include "HamiltonianParameters/HamiltonianParameters_constructors.hpp"
@@ -91,7 +91,7 @@ double energy_correction = GQCP::calculateRMP2EnergyCorrection(mol_ham_par, meth
 
 
 
-# [](#doci) Doing a DOCI calculation and calculating the 1- and 2-RDMs
+# Doing a DOCI calculation and calculating the 1- and 2-RDMs
 ```cpp
 #include "RDM/RDMCalculator.hpp"
 
@@ -136,7 +136,7 @@ auto two_rdm = two_rdms.two_rdm;  // the spin-summed 2-RDM
 
 
 
-# [](#oo_doci) Doing an OO-DOCI calculation
+# Doing an OO-DOCI calculation
 ```cpp
 #include "DOCINewtonOrbitalOptimizer.hpp"
 
@@ -172,7 +172,7 @@ double OO_DOCI_electronic_energy = orbital_optimizer.get_eigenpair().get_eigenva
 
 
 
-# [](#ap1rog) Doing an AP1roG calculation
+# Doing an AP1roG calculation
 ```cpp
 #include "AP1roG/AP1roGPSESolver.hpp"
 
